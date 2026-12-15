@@ -65,7 +65,7 @@ private theorem fano_common_neighbor_card (x y : FanoVertex.{a,b}) :
     simp only [SimpleGraph.dist_eq_one_iff_adj]
   rw [he,Nat.card_eq_fintype_card,Fintype.card_subtype]
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{a,b} := by
+private theorem fano_not_distance_regular : ¬ wishpool_target_prop.{a,b} := by
   intro h
   obtain ⟨_,c,hc⟩ := h FanoPoint.{a} FanoBlock.{b} fanoIncidence 2 3 (by simp [FanoPoint,FanoBlock]) (by decide)
     fano_unique_block fano_block_size (by decide)
@@ -86,3 +86,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{a,b} := by
   have hfc : ((Finset.univ : Finset FanoVertex).filter
     (fun z => fanoGraph.Adj pointZero.{a,b} z ∧ fanoGraph.Adj flagZero z)).card = 1 := by decide
   omega
+
+theorem wishpool_disproof : ¬ _root_.wishpool_target_prop :=
+  fano_not_distance_regular
